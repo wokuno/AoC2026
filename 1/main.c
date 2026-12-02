@@ -86,8 +86,13 @@ int compareBucketsLow(const void *a, const void *b) {
         return (bucketA->count - bucketB->count);
 }
 
-int main(){
-	char* filename = "input.txt";
+int main(int argc, char *argv[]){
+	if (argc !=2) {
+		printf("Error: Please provide a single input file");
+		return 1;
+	}
+
+	char* filename = argv[1];
 	bucket_t* buckets = NULL;
 	long num_lines = getNumLines(filename);
 	
